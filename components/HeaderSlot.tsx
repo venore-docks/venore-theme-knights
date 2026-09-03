@@ -11,7 +11,7 @@ export function HeaderSlot({ brand, userbarEnabled, headerNavItems, user, canAcc
   return (
     <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center justify-between gap-6 border-b border-border bg-background px-6 text-foreground">
       <div className="flex min-w-0 items-center gap-6">
-        <Link href="/" aria-label={brand.name} className="inline-flex min-w-0 items-center">
+        <Link href="/" aria-label={brand.name} className="py-2 inline-flex min-w-0 items-center">
           <PlatformBrand {...brand} isScrolled={false} />
         </Link>
 

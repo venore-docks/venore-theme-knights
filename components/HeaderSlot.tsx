@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { HeaderSlotProps } from "@venore/theme-sdk";
-import { BrandMark } from "./BrandMark";
+import { PlatformBrand } from "./PlatformBrand";
 import { UserMenu } from "./UserMenu";
 
 // Faixa única e estática — sem mecânica de encolher ao rolar (nem do Slime, nem o rail do
@@ -12,7 +12,7 @@ export function HeaderSlot({ brand, userbarEnabled, headerNavItems, user, canAcc
     <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center justify-between gap-6 border-b border-border bg-background px-6 text-foreground">
       <div className="flex min-w-0 items-center gap-6">
         <Link href="/" aria-label={brand.name} className="inline-flex min-w-0 items-center">
-          <BrandMark name={brand.name} />
+          <PlatformBrand {...brand} isScrolled={false} />
         </Link>
 
         {headerNavItems.length > 0 && (

@@ -1,17 +1,16 @@
 import type { ThemeShellProps } from "@venore/theme-sdk";
+import { CommandBar } from "./CommandBar";
+import { CommandRail } from "./CommandRail";
 import { ContentSlot } from "./ContentSlot";
 import { FooterSlot } from "./FooterSlot";
 import { HeaderSlot } from "./HeaderSlot";
-import { NavBarSlot } from "./NavBarSlot";
 
-// Arranjo estruturalmente diferente dos outros dois temas (docs/themes/shell-contract.md —
-// Abordagem A; pedido desta sessão: "shell deve ser diferente dos outros dois temas"). Slime é
-// Header no topo + (SidebarLeft | Content+Footer) lado a lado; Nightcity é (rail de altura
-// inteira) | (Header+Content+Footer). Kazordoon não tem nenhuma coluna lateral: é uma pilha
-// vertical só — Header, barra de navegação horizontal (NavBarSlot, substitui a SidebarLeft por
-// completo), Content, Footer — cada um ocupando a largura inteira. Nenhum dos três temas
-// concorda em "onde mora a navegação secundária": coluna colapsável, rail de ícones, ou barra
-// horizontal de abas.
+// "Híbrido barra de comando" (docs/themes/shell-contract.md — Abordagem A). Header full-width no
+// topo; abaixo, um rail fino SÓ DE ÍCONES (CommandRail, altura inteira) à esquerda + a coluna de
+// conteúdo, e no topo dessa coluna uma barra de comando contextual (CommandBar) com o "você está
+// aqui". Nenhum dos outros temas concorda em onde mora a navegação: coluna de texto colapsável
+// (Slime), rail de 15rem que expande (Nightcity), abas horizontais (Kazordoon antigo) — aqui é
+// rail de ícones não-expansível + barra contextual, dois elementos que só juntos fazem sentido.
 export function Shell({
   header,
   footer,
@@ -25,16 +24,21 @@ export function Shell({
   return (
     <div className="flex min-h-full flex-1 flex-col bg-background">
       <HeaderSlot {...header} />
-      <NavBarSlot {...sidebarLeft} />
-      <ContentSlot
-        sidebarContextualEnabled={sidebarContextualEnabled}
-        sidebarContextual={sidebarContextual}
-        breadcrumbs={breadcrumbs}
-        breadcrumbsJsonLd={breadcrumbsJsonLd}
-      >
-        {children}
-      </ContentSlot>
-      <FooterSlot {...footer} />
+      <div className="flex flex-1 flex-col lg:flex-row">
+        <CommandRail {...sidebarLeft} />
+        <div className="flex min-w-0 flex-1 flex-col">
+          <CommandBar breadcrumbs={breadcrumbs} breadcrumbsJsonLd={breadcrumbsJsonLd} navMode={sidebarLeft.navMode} />
+          <ContentSlot
+            sidebarContextualEnabled={sidebarContextualEnabled}
+            sidebarContextual={sidebarContextual}
+            breadcrumbs={breadcrumbs}
+            breadcrumbsJsonLd={breadcrumbsJsonLd}
+          >
+            {children}
+          </ContentSlot>
+          <FooterSlot {...footer} />
+        </div>
+      </div>
     </div>
   );
 }

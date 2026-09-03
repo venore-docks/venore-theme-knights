@@ -1,16 +1,18 @@
 import { Sitemap } from "@venore/theme-sdk/ui";
 import type { FooterSlotProps } from "@venore/theme-sdk";
+import { PlatformBrand } from "./PlatformBrand";
 
-// Faixa plana, sem painel de marca em destaque (Slime) nem ponto neon/glow (Nightcity) — só
-// borda superior de 1px e texto, o mais discreto dos três footers de propósito. brand.color não é
-// consumido aqui — decisão de design deste tema, o contrato só exige aceitar o campo, não usá-lo.
+// Faixa plana com fio de aço no topo. A marca é o logo real do site (PlatformBrand), não texto.
+// brand.color não é consumido aqui — o contrato só exige aceitar o campo.
 export function FooterSlot({ brand, sitemapItems, creditsEnabled }: FooterSlotProps) {
   return (
-    <footer className="mt-auto border-t border-border bg-background px-6 py-8">
-      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-start justify-between gap-8">
-        <div className="min-w-0">
-          <p className="text-sm font-semibold text-foreground">{brand.name}</p>
-          {brand.description.trim().length > 0 && <p className="mt-1 max-w-[32ch] text-xs text-muted-foreground">{brand.description}</p>}
+    <footer className="mt-auto border-t-2 border-border bg-card px-6 py-9">
+      <div className="mx-auto flex w-full max-w-6xl flex-wrap items-start justify-between gap-10">
+        <div className="min-w-0 space-y-3">
+          <div className="max-w-36">
+            <PlatformBrand {...brand} isScrolled={false} />
+          </div>
+          {brand.description.trim().length > 0 && <p className="max-w-[34ch] text-xs text-muted-foreground">{brand.description}</p>}
         </div>
 
         {sitemapItems.length > 0 && (

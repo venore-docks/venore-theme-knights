@@ -3,13 +3,12 @@ import type { HeaderSlotProps } from "@venore/theme-sdk";
 import { PlatformBrand } from "./PlatformBrand";
 import { UserMenu } from "./UserMenu";
 
-// Faixa única e estática — sem mecânica de encolher ao rolar (nem do Slime, nem o rail do
-// Nightcity), sem botão de menu mobile (não existe drawer off-canvas neste tema — ver
-// NavBarSlot.tsx). Só uma borda inferior de 1px, pegada shadcn/vercel: nada de gradiente, nada de
-// sombra difusa.
+// Faixa única e estática — sem mecânica de encolher ao rolar. Placa de aço (bg-card sobre a
+// textura escovada do app) com fio inferior de 1px; a navegação de verdade mora no CommandRail e
+// na CommandBar (Shell), aqui ficam só marca, header-nav e user.
 export function HeaderSlot({ brand, userbarEnabled, headerNavItems, user, canAccessAdmin, onSignOut }: HeaderSlotProps) {
   return (
-    <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center justify-between gap-6 border-b border-border bg-background px-6 text-foreground">
+    <header className="sticky top-0 z-40 flex h-14 shrink-0 items-center justify-between gap-6 border-b border-border bg-card px-6 text-foreground shadow-header">
       <div className="flex min-w-0 items-center gap-6">
         <Link href="/" aria-label={brand.name} className="py-2 inline-flex min-w-0 items-center">
           <PlatformBrand {...brand} isScrolled={false} />

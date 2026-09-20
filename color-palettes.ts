@@ -1,20 +1,22 @@
 import { generateHueRotationPalettes, THEME_HUE_PRESETS } from "@venore/theme-sdk/palettes";
 
+// Ponto de partida aproxima o carmesim do bloco base de theme.css — presets alternativos que o
+// admin pode escolher em /admin/settings/brand, girando o matiz a partir daqui.
 export const KNIGHTS_COLOR_PALETTES = generateHueRotationPalettes(
   {
     light: {
-      primary: "oklch(0.32 0.02 265)",
-      primaryForeground: "oklch(0.96 0.004 260)",
-      accent: "oklch(0.5 0.19 25)",
-      accentForeground: "oklch(0.97 0.02 25)",
-      ring: "oklch(0.5 0.19 25)",
+      primary: "oklch(0.46 0.19 20)",
+      primaryForeground: "oklch(0.98 0.006 20)",
+      accent: "oklch(0.86 0.03 45)",
+      accentForeground: "oklch(0.26 0.02 30)",
+      ring: "oklch(0.46 0.17 20)",
     },
     dark: {
-      primary: "oklch(0.86 0.01 260)",
-      primaryForeground: "oklch(0.18 0.014 265)",
-      accent: "oklch(0.58 0.2 25)",
-      accentForeground: "oklch(0.97 0.02 25)",
-      ring: "oklch(0.58 0.2 25)",
+      primary: "oklch(0.56 0.17 20)",
+      primaryForeground: "oklch(0.97 0.006 20)",
+      accent: "oklch(0.32 0.025 40)",
+      accentForeground: "oklch(0.92 0.015 50)",
+      ring: "oklch(0.56 0.15 20)",
     },
   },
   THEME_HUE_PRESETS,

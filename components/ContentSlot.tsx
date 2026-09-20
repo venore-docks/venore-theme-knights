@@ -1,20 +1,25 @@
 import type { ContentSlotProps } from "@venore/theme-sdk";
+import { Breadcrumbs } from "./Breadcrumbs";
 
-// A trilha (breadcrumbs) foi promovida pra CommandBar do Shell — este slot não a renderiza mais.
-// Fundo com a textura de aço escovado (--app-background), só uma folha de leitura centrada por
-// cima.
-export function ContentSlot({ children, sidebarContextualEnabled, sidebarContextual }: ContentSlotProps) {
-  const showAside = sidebarContextualEnabled && sidebarContextual != null;
+export function ContentSlot({
+  children,
+  sidebarContextualEnabled,
+  sidebarContextual,
+  breadcrumbs,
+  breadcrumbsJsonLd,
+}: ContentSlotProps) {
+  const showSidebar = sidebarContextualEnabled && sidebarContextual != null;
 
   return (
-    <div data-sidebar-contextual={showAside} className="flex-1 bg-(image:--app-background)">
-      <div className={`mx-auto flex w-full max-w-6xl gap-10 px-6 py-10 ${showAside ? "flex-col lg:flex-row" : ""}`}>
+    <div data-sidebar-contextual={showSidebar} className="flex-1 min-w-0 bg-(image:--app-background)">
+      <Breadcrumbs breadcrumbs={breadcrumbs} breadcrumbsJsonLd={breadcrumbsJsonLd} />
+      <div
+        className={`mx-auto flex max-w-6xl gap-8 px-4 py-8 sm:px-6 lg:gap-10 lg:px-8 lg:py-12 ${
+          showSidebar ? "flex-col lg:flex-row" : ""
+        }`}
+      >
         <main className="min-w-0 flex-1 text-foreground">{children}</main>
-        {showAside && (
-          <aside className="w-full shrink-0 border-border pt-6 text-foreground lg:w-64 lg:border-l lg:pt-0 lg:pl-8">
-            {sidebarContextual}
-          </aside>
-        )}
+        {showSidebar && <aside className="w-full shrink-0 text-foreground lg:w-72">{sidebarContextual}</aside>}
       </div>
     </div>
   );

@@ -1,7 +1,7 @@
 {
   "name": "@venore/theme-knights",
-  "version": "1.1.1",
-  "description": "Knights — tema do Venore Docks.",
+  "version": "2.0.0",
+  "description": "Knights — refatoração completa: \"Bastion\", sidebar de borda grossa, trilha em faixa/banner, carmesim sobre pedra.",
   "private": true,
   "type": "module",
   "sideEffects": [

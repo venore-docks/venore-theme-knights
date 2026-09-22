@@ -1,6 +1,6 @@
 {
   "name": "@venore/theme-knights",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Knights — refatoração completa: \"Bastion\", sidebar de borda grossa, trilha em faixa/banner, carmesim sobre pedra.",
   "private": true,
   "type": "module",
